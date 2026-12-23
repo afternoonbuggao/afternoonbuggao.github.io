@@ -24,7 +24,11 @@ h1{font-size:clamp(40px,min(12vw,11vh),118px);line-height:1;text-transform:upper
 .soc,.back{background:none;padding:0}.soc{position:absolute;right:max(3vw,14px);top:4px;min-height:44px;display:flex;align-items:center}.soc span{display:flex;align-items:center;gap:6px;height:32px;padding:0 13px;border:1px solid #ff8fbd66;border-radius:16px;background:#ff5c9e1f;color:#ffb3d1;font-size:14px;font-weight:600;transition:background .2s,transform .15s}.soc:hover span{background:#ff5c9e47}.soc:active span{transform:scale(.94)}
 </style>
 <div id="glow" aria-hidden="true"><i style="--a:#7d2450;--b:#4a2a55"></i><i style="--a:#a3262b;--b:#7d5328"></i><i style="--a:#a84a17;--b:#5b4a3c"></i><i style="--a:#1f7468;--b:#8a5a22"></i></div>
-<div id="home"><header><button class="soc" id="os"><span>My social media<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<style>
+#sf{display:flex;align-items:center;gap:10px;padding:8px 6px 8px 16px;background:#2a1a20;border-bottom:1px solid #ff8fbd40}#sf p{flex:1;font-size:15px;line-height:1.35}
+#sfo{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--ink);color:#1b0f12;font-weight:600;font-size:15px}#sfx{flex:none;width:44px;height:44px;background:none;display:grid;place-items:center;color:var(--mu)}
+</style>
+<div id="home"><div id="sf" hidden><p id="sft" role="status"></p><button id="sfo">Open browser</button><button id="sfx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><header><button class="soc" id="os"><span>My social media<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
 <h1>Bowisabowx</h1><p class="me">Hi! I’m a nurse from Bangkok, Thailand. I just started making games in my free time. It’s a dream of mine.</p><h2 class="cta">Check out my works</h2></header>
 <style>
 #car{position:relative;display:flex;gap:clamp(14px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:clamp(26px,4vh,40px) calc(50% - var(--w)/2)}#car::-webkit-scrollbar{display:none}
@@ -65,6 +69,7 @@ dialog{width:min(360px,calc(100vw - 36px));border:1px solid #ff8fbd55;border-rad
 <a class="ln" href="mailto:chawisa33549@gmail.com"><span>Email</span><b>chawisa33549@gmail.com</b></a></section>
 <section id="gm" hidden><div class="bar"><button class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to games</button></div></section>
 <dialog id="dl" aria-labelledby="dn"><p id="dn"></p><strong id="dh"></strong><button id="dc">Copy</button><button id="dop">Open</button><button id="dx">Back</button></dialog>
+<dialog id="sd" aria-labelledby="sh"><strong id="sh">You’re further ahead in the app</strong><p id="sl"></p><button id="sy">Continue from the app</button><button id="sn">Keep what’s here</button></dialog>
 <script>{
 const $=i=>document.getElementById(i),car=$('car'),C=[...car.children],L=[...$('glow').children];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -99,7 +104,39 @@ const view=v=>{const h=v==='home',i=on;$('home').hidden=!h;$('sp').hidden=v!=='s
 if(v!=='game')$('gm').querySelector('iframe')?.remove();if($('dl').open)$('dl').close();
 scrollTo(0,0);L.forEach((l,j)=>l.classList.toggle('on',j===(v==='social'?0:i)));if(h){go(i);on=i;draw(false)}};
 const open=v=>{hist('pushState',{v},'');view(v)};
+// ---- Game saves live in one browser only, so they travel in the link (after #) when someone changes browser.
+const GS={'zaab-save-1':['Zaab Thailand',o=>+o.lv||1,1,'level'],'zombie-influ-1':['Zombie Influencer',o=>(+o.max||0)+1,1,'level'],'winrider1':['Win Rider Bangkok',o=>+o.day||1,1,'day'],'uncle-cat-best':['Flying Uncle Cat',o=>+o||0,0,'best score']};
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const far=(k,o)=>o==null?GS[k][2]:GS[k][1](o);
+const safe=(o,d=0)=>o===null||typeof o==='boolean'||(typeof o==='number'&&isFinite(o))||(typeof o==='string'&&/^[\w.-]{0,24}$/.test(o))||(typeof o==='object'&&d<4&&Object.entries(o).every(([k,v])=>/^\w{1,24}$/.test(k)&&safe(v,d+1)));
+const pack=()=>{const o={};for(const k in GS){const v=read(k);if(v!=null&&(far(k,v)>GS[k][2]||v.coins||v.money))o[k]=v}return Object.keys(o).length?'#save='+encodeURIComponent(btoa(JSON.stringify(o))):''};
+const unpack=()=>{const m=/^#save=(.+)$/.exec(location.hash);if(!m||m[1].length>40000)return;let o;try{if(localStorage.getItem('save-seen')===m[1])return;o=JSON.parse(atob(decodeURIComponent(m[1])))}catch{return}
+const put=k=>{try{localStorage.setItem(k,JSON.stringify(o[k]))}catch{}},ask=[];
+for(const k in GS){if(o[k]==null||!safe(o[k]))continue;const mine=read(k),a=far(k,o[k]),b=far(k,mine);
+if(mine==null||(b===GS[k][2]&&!mine.coins&&!mine.money)||(k==='uncle-cat-best'&&a>b))put(k);else if(a>b)ask.push([k,a,b])}
+const seen=()=>{try{localStorage.setItem('save-seen',m[1])}catch{}};
+if(!ask.length)return seen();
+$('sl').textContent=ask.map(([k,a,b])=>`${GS[k][0]}: ${GS[k][3]} ${a} in the app, ${GS[k][3]} ${b} here.`).join(' ');
+$('sy').onclick=()=>{ask.forEach(([k])=>put(k));seen();$('sd').close()};$('sn').onclick=()=>{seen();$('sd').close()};$('sd').showModal()};
+if(!inApp)unpack();
 hist('replaceState',null,'',location.pathname+location.search);
+// ---- Leave in-app browsers by ourselves. The app decides whether to allow it, so a bar with a button stays as backup.
+if(inApp){const base=location.origin+location.pathname,full=()=>base+pack(),bare=u=>u.replace(/^https?:\/\//,''),wait=t=>new Promise(r=>setTimeout(r,t));
+let left=false,step=0;const gone=()=>{left=true};document.addEventListener('visibilitychange',()=>{if(document.hidden)gone()});addEventListener('pagehide',gone);
+const leave=async()=>{left=false;const u=full();
+if(/Line\//i.test(ua)){location.href=base+'?openExternalBrowser=1'+pack();await wait(1200);return left}
+if(droid){location.href='intent://'+bare(u)+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';await wait(1300);return left}
+if(/Instagram/i.test(ua)){location.href='instagram://extbrowser/?url='+encodeURIComponent(u);await wait(1100);if(left)return true}
+location.href='x-safari-'+u;await wait(1100);return left};
+const say=(t,b)=>{$('sf').hidden=false;$('sft').textContent=t;$('sfo').textContent=b};
+const stuck=()=>{step=1;say('Tap ••• at the top and open in your browser, or copy the link.','Copy link')};
+$('sfx').onclick=()=>{$('sf').hidden=true};
+$('sfo').onclick=async()=>{if(!step){if(!await leave())stuck();return}
+try{await navigator.clipboard.writeText(full());say('Copied. Paste it in Safari or Chrome.','Copy link')}catch{say(base,'Copy link')}};
+let tried=false;try{tried=sessionStorage.getItem('left')==='1';sessionStorage.setItem('left','1')}catch{}
+const offer=()=>say('Open in your browser to save your progress.','Open browser');
+// wait for the pictures first: starting to leave stops whatever is still loading
+const start=()=>setTimeout(()=>tried?offer():leave().then(offer),60);if(document.readyState==='complete')start();else addEventListener('load',start,{once:true})}
 addEventListener('popstate',()=>view('home'));
 addEventListener('pageshow',e=>{if(e.persisted)view('home')});
 $('os').onclick=()=>open('social');

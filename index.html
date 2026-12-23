@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Bowisabowx games</title>
-<meta name="claude:search" content="A dark one-page portfolio of web games by Bowisabowx. Four playable games sit in a swipeable cover carousel: the middle card pops up with a bubble sound, the background glow changes colour to match, and a Play button opens the game. Short intro on top, a pink link at the top right opens a social media page.">
+<meta name="claude:search" content="A dark one-page portfolio of web games by Bowisabowx. Four playable games sit in a swipeable cover carousel: the middle card pops up with a bubble sound, the background glow changes colour to match, and a Play button opens the game. Short intro on top, a small pink link at the top right opens a social media page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#100a0c;--ink:#fbf5f5;--mu:#d0c0c3;--pink:#ff2f8b;--h:clamp(290px,43vh,540px);--w:calc(var(--h)*.75)}
+:root{color-scheme:dark;--bg:#100a0c;--ink:#fbf5f5;--mu:#d0c0c3;--h:clamp(290px,43vh,540px);--w:calc(var(--h)*.75)}
 *{box-sizing:border-box;min-width:0}html{background:var(--bg)}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 16px/1.6 Anuphan,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}h1,p{margin:0}h1,b,.play{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700}
@@ -18,10 +18,10 @@ header{text-align:center;padding:clamp(56px,6vh,72px) 18px 0;position:relative}
 h1{font-size:clamp(40px,min(12vw,11vh),118px);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
 .me{max-width:34em;margin:12px auto 0;font-size:clamp(16px,1.6vw,19px);line-height:1.5;text-wrap:balance}
 .cta{margin:14px 0 0;font:700 clamp(20px,2.2vw,26px)/1.25 'Chakra Petch',system-ui,sans-serif}
-.soc{position:absolute;right:max(3vw,16px);top:8px;min-height:44px;display:flex;align-items:center;color:var(--pink);font:700 clamp(17px,1.7vw,20px)/1 'Chakra Petch',system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}.soc:hover{color:#ff7fb6}
+.soc{position:absolute;right:max(3vw,14px);top:4px;min-height:44px;display:flex;align-items:center}.soc span{display:flex;align-items:center;gap:6px;height:32px;padding:0 13px;border:1px solid #ff8fbd66;border-radius:16px;background:#ff5c9e1f;color:#ffb3d1;font-size:14px;font-weight:600;transition:background .2s,transform .15s}.soc:hover span{background:#ff5c9e47}.soc:active span{transform:scale(.94)}
 </style>
 <div id="glow" aria-hidden="true"><i style="--a:#7d2450;--b:#4a2a55"></i><i style="--a:#a3262b;--b:#7d5328"></i><i style="--a:#a84a17;--b:#5b4a3c"></i><i style="--a:#1f7468;--b:#8a5a22"></i></div>
-<div id="home"><header><a class="soc" href="#social">My social media</a>
+<div id="home"><header><a class="soc" href="#social"><span>My social media<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
 <h1>Bowisabowx</h1><p class="me">Hi! I’m a nurse from Bangkok, Thailand. I just started making games in my free time. It’s a dream of mine.</p><h2 class="cta">Check out my works</h2></header>
 <style>
 #car{position:relative;display:flex;gap:clamp(14px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:clamp(26px,4vh,40px) calc(50% - var(--w)/2)}#car::-webkit-scrollbar{display:none}
@@ -48,10 +48,10 @@ small,.c b{position:absolute;left:22px;right:18px;z-index:1}small{top:18px;font-
 <style>
 [hidden]{display:none!important}
 #home{flex:1;display:flex;flex-direction:column;padding-bottom:clamp(20px,3vh,40px)}
-#sp{flex:1;display:grid;align-content:center;justify-items:center;gap:14px;padding:84px 18px 60px;text-align:center;position:relative}
-#sp h2{margin:0 0 14px;color:var(--pink);font:700 clamp(36px,8vw,76px)/1.1 'Chakra Petch',system-ui,sans-serif}
+#sp{flex:1;display:grid;align-content:center;justify-items:center;gap:10px;padding:84px 18px 60px;text-align:center;position:relative}
+#sp h2{margin:0 0 10px;color:#ffb3d1;font:700 clamp(24px,3.4vw,34px)/1.2 'Chakra Petch',system-ui,sans-serif}
 .back{position:absolute;left:max(3vw,16px);top:8px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600}.back:hover{text-decoration:underline}
-.ln{width:100%;max-width:460px;padding:14px 22px 16px;border-radius:24px;background:#ffffff17;transition:background .2s,transform .2s;overflow-wrap:anywhere}.ln:hover{background:#ffffff2b;transform:scale(1.02)}.ln span{display:block;color:var(--mu);font-size:15px}.ln b{font-size:clamp(19px,5vw,24px);line-height:1.3}
+.ln{width:100%;max-width:400px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;border:1px solid #ff8fbd38;border-radius:18px;background:#ffffff12;transition:background .2s,transform .15s}.ln:hover{background:#ff5c9e2e}.ln:active{transform:scale(.97)}.ln span{color:var(--mu);font-size:15px}.ln b{font-size:17px;line-height:1.3;overflow-wrap:anywhere;text-align:right}
 </style>
 <section id="sp" hidden><a class="back" href="#games"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to games</a>
 <h2>My social media</h2>
@@ -80,6 +80,7 @@ C.forEach((c,i)=>{const d=Math.abs(mid(c)-car.scrollLeft)/step,n=Math.min(1,d);c
 if(b!==on)pick(b,fx)};
 car.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>draw(true))},{passive:true});
 C.forEach((c,i)=>{c.onclick=e=>{if(i!==on){e.preventDefault();go(i,1)}};c.onfocus=()=>{if(i!==on&&c.matches(':focus-visible'))go(i,1)}});
+document.querySelectorAll('.soc,.back,.ln').forEach((e,i)=>e.addEventListener('click',()=>pop(i%4)));
 $('pv').onclick=()=>go(on-1,1);$('nx').onclick=()=>go(on+1,1);
 addEventListener('keydown',e=>{if($('home').hidden)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&!e.altKey&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(on+d,1)}});
 new ResizeObserver(()=>{if(car.clientWidth&&car.clientWidth!==cw){cw=car.clientWidth;const i=on;go(i);on=i;draw(false)}}).observe(car);

@@ -105,7 +105,8 @@ addEventListener('pageshow',e=>{if(e.persisted)view('home')});
 $('os').onclick=()=>open('social');
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>view('home'));
 // Browsers inside apps have no back button, so games and profiles must not replace this page there.
-const play=e=>{if(!inApp||e.defaultPrevented)return;e.preventDefault();const f=document.createElement('iframe');f.src=e.currentTarget.href;f.title='Game';f.allow='autoplay; fullscreen';open('game');$('gm').append(f);f.focus()};
+const own=location.host==='afternoonbuggao.github.io';
+const play=e=>{if(!(inApp||own)||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const f=document.createElement('iframe');f.src=e.currentTarget.href;f.title='Game';f.allow='autoplay; fullscreen';open('game');$('gm').append(f);f.focus()};
 $('play').addEventListener('click',play);C.forEach(c=>c.addEventListener('click',play));
 let cur;
 const copy=async()=>{const t=$('dh').textContent;try{await navigator.clipboard.writeText(t);$('dc').textContent='Copied'}catch{getSelection().selectAllChildren($('dh'));$('dc').textContent='Hold the name above to copy'}};

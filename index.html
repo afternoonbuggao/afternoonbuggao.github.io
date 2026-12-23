@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bowisabowx games</title>
+<meta name="claude:search" content="A dark one-page portfolio of web games by Bowisabowx. Four playable games sit in a swipeable cover carousel: the middle card pops up with a bubble sound, the background glow changes colour to match, and a Play button opens the game. Short intro on top, contact links at the bottom.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#100a0c;--ink:#fbf5f5;--mu:#d0c0c3;--h:clamp(290px,43vh,540px);--w:calc(var(--h)*.75)}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 16px/1.6 Anuphan,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}h1,p{margin:0}h1,b,.play{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700}
+button{font:inherit;color:inherit;border:0;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#glow{position:fixed;inset:0;z-index:-1;background:var(--bg)}#glow i{position:absolute;inset:0;opacity:0;transition:opacity .7s;background:radial-gradient(70% 60% at 24% 26%,var(--a),#0000 72%),radial-gradient(60% 55% at 72% 88%,var(--b),#0000 74%)}#glow i.on{opacity:1}
+header{text-align:center;padding:clamp(56px,6vh,72px) 18px 0;position:relative}
+h1{font-size:clamp(40px,min(12vw,11vh),118px);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.me{max-width:34em;margin:12px auto 0;font-size:clamp(16px,1.6vw,19px);line-height:1.5;text-wrap:balance}
+#snd{position:absolute;right:max(3vw,14px);top:10px;width:44px;height:44px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center}#snd:hover{background:#ffffff33}#snd[aria-pressed=true] .x,#snd[aria-pressed=false] .w{display:none}
+</style>
+<div id="glow" aria-hidden="true"><i style="--a:#96375f;--b:#4c6b45"></i><i style="--a:#a3262b;--b:#7d5328"></i><i style="--a:#a84a17;--b:#5b4a3c"></i><i style="--a:#1f7468;--b:#8a5a22"></i></div>
+<header><button id="snd" aria-label="Pop sound" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="m17 9 5 6m0-6-5 6"/></svg></button>
+<h1>Bowisabowx</h1><p class="me">Hi! I’m a nurse from Bangkok, Thailand. I just started making games in my free time. It’s a dream of mine.</p></header>
+<style>
+#car{position:relative;display:flex;gap:clamp(14px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:clamp(30px,5vh,46px) calc(50% - var(--w)/2)}#car::-webkit-scrollbar{display:none}
+.c{flex:none;width:var(--w);height:var(--h);scroll-snap-align:center;transform:scale(var(--s,.88));-webkit-tap-highlight-color:transparent;outline-offset:8px;border-radius:32px;-webkit-user-select:none;user-select:none}
+.in{display:block;position:relative;height:100%;border-radius:32px;overflow:hidden;box-shadow:0 8px 24px #0007}.in img{width:100%;height:100%;object-fit:cover;display:block}
+.in::before{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 24%,#0000 66%,#000c)}.in::after{content:"";position:absolute;inset:0;background:#0b0608;opacity:var(--o,.5)}
+small,.c b{position:absolute;left:22px;right:18px;z-index:1}small{top:18px;font-size:15px;font-weight:600}.c b{bottom:18px;font-size:clamp(22px,calc(var(--h)*.062),31px);line-height:1.15}
+.pop .in{animation:pop .42s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{0%{transform:scale(.9)}45%{transform:scale(1.07)}100%{transform:none}}
+.info{text-align:center;padding:0 18px}.info p{max-width:32em;margin:auto;min-height:3em;line-height:1.5;text-wrap:balance}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}.ctl button{width:50px;height:50px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}.ctl button:hover{background:#ffffff38}.ctl button:disabled{opacity:.35;cursor:default}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 34px;border-radius:27px;background:var(--ink);color:#1b0f12;font-size:19px}.play:hover{background:#fff}.play:active{transform:scale(.96)}
+</style>
+<main>
+<div id="car" role="group" aria-label="Games">
+<a class="c" href="https://afternoonbuggao.github.io/zombie-apocalypse-influencer/" target="_blank" rel="noopener" data-d="Give a zombie a makeover and turn her into an influencer. 30 levels."><span class="in"><img src="zombie.webp" alt="Pink-haired zombie in a flower crown" style="object-position:50% 50%" draggable="false"><small>Makeover game</small><b>Zombie Influencer</b></span></a>
+<a class="c" href="https://afternoonbuggao.github.io/Chonky-Hero/" target="_blank" rel="noopener" data-d="Fly around the city and save the kittens before your human gets home."><span class="in"><img src="flycat.webp" alt="Chubby tabby cat in a red cape flying over a city" style="object-position:72% 50%" draggable="false"><small>3D flying game</small><b>Flying Uncle Cat</b></span></a>
+<a class="c" href="https://afternoonbuggao.github.io/win-rider/" target="_blank" rel="noopener" data-d="Pick people up and drive them around Bangkok on a motorbike taxi."><span class="in"><img src="winrider.webp" alt="Motorbike taxi rider in an orange vest on a Bangkok street" style="object-position:56% 50%" draggable="false"><small>3D driving game</small><b>Win Rider Bangkok</b></span></a>
+<a class="c" href="https://afternoonbuggao.github.io/Zaab-Isan/" target="_blank" rel="noopener" data-d="Make som tam, grill chicken and keep hungry customers happy all over Thailand."><span class="in"><img src="zaab.webp" alt="Orange cat at a floating market" style="object-position:3% 50%" draggable="false"><small>Cooking game</small><b>Zaab Thailand</b></span></a>
+</div>
+<div class="info"><p id="desc" aria-live="polite">Fly around the city and save the kittens before your human gets home.</p>
+<div class="ctl"><button id="pv" aria-label="Previous game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><a class="play" id="play" target="_blank" rel="noopener" href="https://afternoonbuggao.github.io/Chonky-Hero/"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8Z" fill="currentColor"/></svg>Play</a><button id="nx" aria-label="Next game"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+</main>
+<style>
+footer{margin:auto auto 0;padding:clamp(24px,4vh,40px) 18px clamp(18px,3vh,30px);display:grid;justify-items:center;text-align:center}footer h2{margin:0 0 4px;font:700 22px/1.3 'Chakra Petch',system-ui,sans-serif}footer a{min-height:44px;display:flex;align-items:center;gap:9px}footer a:hover{text-decoration:underline}footer span{color:var(--mu)}
+</style>
+<footer><h2>My social media</h2><a href="https://www.instagram.com/bowisabowx/" target="_blank" rel="noopener"><span>IG</span>bowisabowx</a><a href="https://www.tiktok.com/@jae_funwan" target="_blank" rel="noopener"><span>TikTok</span>jae_funwan</a><a href="mailto:chawisa33549@gmail.com"><span>Email</span>chawisa33549@gmail.com</a></footer>
+<script>{
+const $=i=>document.getElementById(i),car=$('car'),C=[...car.children],L=[...$('glow').children];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let on=1,snd=true,ctx,raf=0,cw=0;
+try{snd=localStorage.getItem('pop')!=='off'}catch{}
+$('snd').setAttribute('aria-pressed',snd);
+// browsers keep sound locked until the first tap or key press
+const wake=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=ctx||new A();if(ctx.state!=='running')ctx.resume().catch(()=>{})};
+for(const e of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,wake,{passive:true,capture:true});
+const pop=i=>{if(!snd||!ctx||ctx.state!=='running')return;const t=ctx.currentTime,k=1+i*.09;
+for(const [d,f0,f1,v] of [[0,260,900,.5],[.055,520,1500,.16]]){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(f0*k,t+d);o.frequency.exponentialRampToValueAtTime(f1*k,t+d+.075);
+g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(v,t+d+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d+.13);o.connect(g).connect(ctx.destination);o.start(t+d);o.stop(t+d+.15)}};
+const mid=c=>c.offsetLeft+c.offsetWidth/2-car.clientWidth/2;
+const go=(i,s)=>car.scrollTo({left:mid(C[Math.max(0,Math.min(C.length-1,i))]),behavior:s&&!calm?'smooth':'instant'});
+const pick=(i,fx)=>{on=i;$('desc').textContent=C[i].dataset.d;$('play').href=C[i].href;$('play').setAttribute('aria-label','Play '+C[i].querySelector('b').textContent);
+$('pv').disabled=i===0;$('nx').disabled=i===C.length-1;L.forEach((l,j)=>l.classList.toggle('on',j===i));
+if(fx){C.forEach(c=>c.classList.remove('pop'));void C[i].offsetWidth;C[i].classList.add('pop');pop(i)}};
+const draw=fx=>{raf=0;const step=mid(C[1])-mid(C[0]);let b=0,bd=1e9;
+C.forEach((c,i)=>{const d=Math.abs(mid(c)-car.scrollLeft)/step,n=Math.min(1,d);c.style.setProperty('--s',(1.06-.18*n).toFixed(3));c.style.setProperty('--o',(.5*n).toFixed(3));if(d<bd){bd=d;b=i}});
+if(b!==on)pick(b,fx)};
+car.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>draw(true))},{passive:true});
+C.forEach((c,i)=>{c.onclick=e=>{if(i!==on){e.preventDefault();go(i,1)}};c.onfocus=()=>{if(i!==on&&c.matches(':focus-visible'))go(i,1)}});
+$('pv').onclick=()=>go(on-1,1);$('nx').onclick=()=>go(on+1,1);
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&!e.altKey&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(on+d,1)}});
+$('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);try{localStorage.setItem('pop',snd?'on':'off')}catch{}if(snd)setTimeout(()=>pop(on),60)};
+new ResizeObserver(()=>{if(car.clientWidth!==cw){cw=car.clientWidth;const i=on;go(i);on=i;draw(false)}}).observe(car);
+pick(1);go(1);draw(false);
+}</script></body></html>
